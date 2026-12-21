@@ -1,6 +1,17 @@
 @reference './global.css';
 
-app-container{
+.app-container {
   width: 100%;
   height: 100%;
+  justify-content: center;
+  display: flex;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    min-height: calc(100vh - 24px);
+    flex-direction: column;
+  }
 }
