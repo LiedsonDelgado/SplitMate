@@ -1,3 +1,5 @@
+import type React from "react";
+
 export type ActiveForm = "NONE"|"ADD_FRIEND"|"BILL";
 export type Payer = "USER"|"FRIEND";
 
@@ -19,32 +21,33 @@ export type AddNewFriendForm = {
 
 export type FriendState = {
     friends: Friend[];
-    selectedFriendId: number|null;
+    selectedFriendId: number | null;
     activeForm: ActiveForm;
 }
+
 export type FriendsAction =
     |{
-        action: "ADD_FRIEND";
+        type: "ADD_FRIEND";
         value: Friend
     }
 
     |{
-        action: "SELECTED_FRIEND";
-        value: {id: string};
+        type: "SELECTED_FRIEND";
+        value: {id: number};
     }
     |{
-        action: "UPDATE_FRIEND";
-        value:{id: string; amount: number};
+        type: "UPDATE_FRIEND";
+        value:{id: number; amount: number};
     }
     |{
-        action: "SPLIT_BILL";
-        value:{id: string; amount: number};
+        type: "SPLIT_BILL";
+        value:{id: number; amount: number};
     }
     |{
-        action: "OPEN_ADD_FRIEND"
+        type: "OPEN_ADD_FRIEND"
     }
     |{
-        action: "CLOSE_FORM"
+        type: "CLOSE_FORM"
     }
 
 export type BillForm = {
@@ -54,16 +57,8 @@ export type BillForm = {
 }
 
 export type BillFormErrors = {
-    billValue: number;
-    userExpense: number;
+    billValue: string;
+    userExpense: string;
 }
 
-export type FriendContextType = {
-    state: FriendState;
-    selectedFriend: Friend|null;
-    addFriend: (value: AddNewFriendForm) => void;
-    selectFriend: (id: number) => void;
-    sliptBill: (id: number,amount: number) => void;
-    openAddFriend: () => void;
-    closeForm: () => void;
-}
+export type FriendContextType = [FriendState, React.Dispatch<FriendsAction>]
