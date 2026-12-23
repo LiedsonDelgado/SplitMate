@@ -12,6 +12,6 @@ export function AddFriendForm() {
   // Early Returns
 
   // Render Logic
-  return 
+  return <h1>Add Friend</h1>
 
 }

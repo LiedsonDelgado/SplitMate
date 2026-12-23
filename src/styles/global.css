@@ -3,15 +3,15 @@
 @theme {
   /* Fundos */
   --color-bg: #101426;
-  --color-bg-glow-violet: #1e1940; /* canto superior esquerdo */
-  --color-bg-glow-teal: #111d2d; /* canto inferior direito */
+  --color-bg-glow-violet: #1e1940; 
+  --color-bg-glow-teal: #111d2d; 
 
   /* Superfícies, da mais funda para a mais elevada */
-  --color-surface: #181d34; /* cartão */
-  --color-surface-alt: #1d233b; /* zona clara do cartão direito */
-  --color-surface-raised: #222a43; /* linha de amigo */
+  --color-surface: #181d34;
+  --color-surface-alt: #1d233b; 
+  --color-surface-raised: #222a43; 
 
-  /* Gradiente das superfícies (luz a vir do canto superior esquerdo) */
+  /* Gradiente das superfícies */
   --gradient-surface: linear-gradient(
     135deg,
     var(--color-surface-raised) 0%,
@@ -20,9 +20,9 @@
   );
 
   /* Superfícies tingidas de violeta */
-  --color-primary-subtle: #2b2b4d; /* etiqueta "3 amigos" */
-  --color-primary-muted: #2f3154; /* caixa do ícone */
-  --color-primary-soft: #33375b; /* botão "Dividir" */
+  --color-primary-subtle: #2b2b4d; 
+  --color-primary-muted: #2f3154; 
+  --color-primary-soft: #33375b; 
 
   /* Bordas */
   --color-border: #25283f;
@@ -69,13 +69,17 @@
   }
 
   body{
-    height: 100vh;
-    width: 100vw;
+    min-height: 100vh;
     padding: 24px;
     display: flex;
     align-items: center;
     justify-content: center;
-    @apply bg-app
+    @apply bg-app;
+    color: var(--color-text);
+  }
+
+  #root {
+    width: 100%;
   }
 }
 

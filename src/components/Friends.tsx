@@ -1,8 +1,12 @@
 import { Plus } from "lucide-react";
 import '../styles/components.css'
 import { Friend } from "./Friend";
+import { useContext } from "react";
+import { FriendContext } from "../context/FriendContext";
 
 export function Friends() {
+  const [state, dispatch] = useContext(FriendContext)!
+
   return (
     <div className="friends ">
       <div className="friends-header">
@@ -15,17 +19,20 @@ export function Friends() {
           </h2>
         </div>
         <span className="friends-count">
-          3 amigos
+          {state.friends.length} {state.friends.length === 1 ? 'amigo' : 'amigos'}
         </span>
       </div>
 
       <div className="flex flex-col gap-3">
-        <Friend/>
-        <Friend/>
-        <Friend/>
+        {state.friends.map(friend => (
+          <Friend key={friend.id} friend={friend}/>
+        ))}
       </div>
 
-      <button className="friends-add-btn">
+      <button 
+        className="friends-add-btn"
+        onClick={() => dispatch({type: 'OPEN_ADD_FRIEND'})}
+      >
         <Plus size={18}/>
         Adicionar amigo
       </button>
