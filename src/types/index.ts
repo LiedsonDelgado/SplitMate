@@ -63,7 +63,7 @@ export type FriendContextType = {
     selectedFriend: Friend|null;
     addFriend: (value: AddNewFriendForm) => void;
     selectFriend: (id: number) => void;
-    sliptBill: (id: number,amount: number) => void;
+    splitBill: (id: number, amount: number) => void;
     openAddFriend: () => void;
     closeForm: () => void;
 }
