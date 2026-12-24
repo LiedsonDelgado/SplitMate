@@ -11,13 +11,13 @@ export type Friend = {
 };
 
 export type FriendProps = {
-    friend: Friend
-}
+    friend: Friend;
+};
 
 export type AddNewFriendForm = {
     name: string;
     profilePicture: string;
-}
+};
 
 export type FriendState = {
     friends: Friend[];
@@ -49,12 +49,15 @@ export type FriendsAction =
     |{
         type: "CLOSE_FORM"
     }
+    | {
+        type: "CLOSE_FORM";
+    };
 
 export type BillForm = {
     billValue: number;
     userExpense: number;
     paidBy: Payer;
-}
+};
 
 export type BillFormErrors = {
     billValue: string;
