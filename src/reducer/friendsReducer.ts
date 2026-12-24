@@ -16,8 +16,8 @@ export function friendsReducer(state: FriendState, action: FriendsAction): Frien
 
     case 'SPLIT_BILL': {
       const friends = state.friends.map(friend => 
-        friend.id === state.selectedFriendId
-        ? {...friend, balance: friend.balance + action.value.amount}
+        friend.id === action.value.id
+        ? {...friend, balance: Math.round((friend.balance + action.value.amount) * 100) / 100}
         : friend
       )
       return {friends, activeForm: 'NONE', selectedFriendId: null}
