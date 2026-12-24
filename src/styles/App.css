@@ -1,18 +1,51 @@
 @reference './global.css';
 
-.app-container {
+.app {
   width: 100%;
-  height: 100%;
-  justify-content: center;
+  max-width: 920px;
+  margin: 0 auto;
   display: flex;
-  gap: 24px;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.app-header {
+  @apply text-text-muted text-sm;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.app-logo {
+  @apply text-text text-3xl font-bold;
+}
+
+.app-logo span {
+  color: var(--color-primary);
+}
+
+.app-container {
+  display: flex;
+  justify-content: center;
   align-items: start;
+  gap: 24px;
+}
+
+.panel {
+  width: 100%;
+  max-width: 440px;
+}
+
+.app-footer {
+  @apply text-text-subtle text-xs;
+  text-align: center;
 }
 
 @media (max-width: 768px) {
   .app-container {
-    min-height: calc(100vh - 24px);
-    align-items: center;
     flex-direction: column;
+    align-items: center;
   }
 }

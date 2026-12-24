@@ -5,17 +5,20 @@ import { useContext } from "react"
 import { FriendContext } from "../context/FriendContext"
 
 export function Friend({friend}: FriendProps) {
-  const [, dispatch] = useContext(FriendContext)!
+  const [state, dispatch] = useContext(FriendContext)!
   const { id, name, profilePicture, balance } = friend
   const status = friend.balance > 0 ? 'credit' : friend.balance < 0 ? 'debt' : 'zero'
 
+  const isSelected = state.selectedFriendId === id
+
   return (
-    <div className="friend">
+    <div className={`friend ${isSelected ? 'friend--selected' : ''}`}>
       <div className="flex items-center gap-2">
         <div className="frined-img-container">
           <img 
             className="friend-img"
-            src={profilePicture} 
+            src={profilePicture}
+            alt={`Fotografia de ${name}`}
           />
         </div>
 
@@ -25,13 +28,13 @@ export function Friend({friend}: FriendProps) {
           </h3>
           <p className={`friend-debt friend-debt--${status}`}>
             {balance > 0 && `${name} deve-te ${balance} CVE`}
-            {balance < 0 && `Deves ${-balance} CVE`}
-            {balance === 0 && 'Está tudo acertado'}
+            {balance < 0 && `Deves ${-balance} CVE a ${name}`}
+            {balance === 0 && 'Está tudo acertado.'}
           </p>
         </div>
       </div>
 
-      <button className="friend-btn" onClick={() => dispatch({type: "SELECTED_FRIEND", value: {id} })}>
+      <button className="friend-btn" aria-pressed={isSelected} onClick={() => dispatch({type: "SELECTED_FRIEND", value: {id} })}>
         Dividir
         <ArrowUpRight size={18}/>
       </button>
