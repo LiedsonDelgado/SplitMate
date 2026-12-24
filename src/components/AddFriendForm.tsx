@@ -1,14 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useContext } from "react";
 import type { ChangeEvent, FormEvent } from "react";
 import { Plus, X } from "lucide-react";
-import type { AddNewFriendForm, FriendContextType } from "../types";
+import type { AddNewFriendForm } from "../types";
+import { FriendContext } from "../context/FriendContext";
 
-type AddFriendFormProps = Pick<FriendContextType, "addFriend" | "closeForm">;
-
-export function AddFriendForm({ addFriend, closeForm }: AddFriendFormProps) {
-  // Custom Hooks
-
+export function AddFriendForm() {
   // Hooks
+  const [, dispatch] = useContext(FriendContext)!
+  const closeForm = () => dispatch({type: "CLOSE_FORM"})
   const [form, setForm] = useState<AddNewFriendForm>({ name: "", profilePicture: "" });
   const [submitted, setSubmitted] = useState(false);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -64,8 +63,15 @@ export function AddFriendForm({ addFriend, closeForm }: AddFriendFormProps) {
     setSubmitted(true);
     if (!isValid) return;
 
-    addFriend({ name: form.name.trim(), profilePicture: form.profilePicture.trim() });
-    closeForm();
+    dispatch({
+      type: "ADD_FRIEND",
+      value: {
+        id: Date.now(),
+        name: form.name.trim(),
+        profilePicture: form.profilePicture.trim(),
+        balance: 0
+      }
+    })
   };
 
   // Render Logic
@@ -73,7 +79,10 @@ export function AddFriendForm({ addFriend, closeForm }: AddFriendFormProps) {
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="bg-surface-gradient text-text flex w-full flex-col gap-5 rounded-2xl border border-border p-6 shadow-2xl shadow-black/30 md:w-[380px]"
+      className="
+        bg-surface-gradient text-text flex w-full flex-col gap-5 rounded-2xl 
+        border border-border p-6 shadow-2xl shadow-black/30 md:w-[380px]
+      "
     >
       <header className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">

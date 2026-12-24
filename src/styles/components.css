@@ -48,6 +48,10 @@
   gap: 4px;
 }
 
+.friend-debt--credit { color: var(--color-credit); }
+.friend-debt--debt { color: var(--color-debt); }
+.friend-debt--zero { color: var(--color-text-muted); }
+
 /*------------ FRIENDS STYLE -------------*/
 .friends {
   @apply bg-surface shadow-black/30 shadow-2xl;

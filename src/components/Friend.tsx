@@ -24,9 +24,9 @@ export function Friend({friend}: FriendProps) {
             {name}
           </h3>
           <p className={`friend-debt friend-debt--${status}`}>
-            {balance > 0 && `${name} deve-te ${balance} CVE.`}
-            {balance < 0 && `Deves ${-balance} CVE a ${name}.`}
-            {balance === 0 && 'Está tudo acertado.'}
+            {balance > 0 && `${name} deve-te ${balance} CVE`}
+            {balance < 0 && `Deves ${-balance} CVE`}
+            {balance === 0 && 'Está tudo acertado'}
           </p>
         </div>
       </div>
