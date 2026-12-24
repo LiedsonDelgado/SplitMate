@@ -1,18 +1,49 @@
+import { Plus } from "lucide-react";
+import '../styles/components.css'
+import { Friend } from "./Friend";
+import { useContext } from "react";
+import { FriendContext } from "../context/FriendContext";
 
 export function Friends() {
-  // Custom Hooks
+  const [state, dispatch] = useContext(FriendContext)!
 
-  // Hooks
+  return (
+    <div className="friends ">
+      <div className="friends-header">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-widest text-primary">
+            A tua equipa
+          </p>
+          <h2 className="text-2xl font-bold">
+            Os Teus amigos
+          </h2>
+        </div>
+        <span className="friends-count">
+          {state.friends.length} {state.friends.length === 1 ? 'amigo' : 'amigos'}
+        </span>
+      </div>
 
-  // Effects
+      <div className="flex flex-col gap-3">
+        {state.friends.map(friend => (
+          <Friend key={friend.id} friend={friend}/>
+        ))}
+      </div>
 
-  // Helpers
+      <button 
+        className="friends-add-btn"
+        onClick={() => dispatch({type: 'OPEN_ADD_FRIEND'})}
+      >
+        <Plus size={18}/>
+        Adicionar amigo
+      </button>
 
-  // Event Handlers
+      <div className="friends-separator"></div>
 
-  // Early Returns
-
-  // Render Logic
-  return 
+      <p className="frinds-span">
+        <Plus size={16}/>
+        Partilhar momentos, não preocupações.
+      </p>
+    </div>
+  )
 
 }

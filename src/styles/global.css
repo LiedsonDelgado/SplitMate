@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  /* Fundos */
+  --color-bg: #101426;
+  --color-bg-glow-violet: #1e1940; 
+  --color-bg-glow-teal: #111d2d; 
+
+  /* Superfícies, da mais funda para a mais elevada */
+  --color-surface: #181d34;
+  --color-surface-alt: #1d233b; 
+  --color-surface-raised: #222a43; 
+
+  /* Gradiente das superfícies */
+  --gradient-surface: linear-gradient(
+    135deg,
+    var(--color-surface-raised) 0%,
+    var(--color-surface-alt) 50%,
+    var(--color-surface) 100%
+  );
+
+  /* Superfícies tingidas de violeta */
+  --color-primary-subtle: #2b2b4d; 
+  --color-primary-muted: #2f3154; 
+  --color-primary-soft: #33375b; 
+
+  /* Bordas */
+  --color-border: #25283f;
+  --color-border-dashed: #3a3764;
+
+  /* Destaque */
+  --color-primary: #a78bfa;
+
+  /* Texto */
+  --color-text: #f3f1fd;
+  --color-text-muted: #8b91aa;
+  --color-text-subtle: #777e95;
+
+  /* Estados */
+  --color-debt: #fb7185; /* "Deves" */
+  --color-credit: #34d399; /* "Deve-te" */
+}
+
+@utility bg-app {
+  background-color: var(--color-bg);
+  background-image:
+    radial-gradient(
+      circle at top left,
+      var(--color-bg-glow-violet),
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at bottom right,
+      var(--color-bg-glow-teal),
+      transparent 50%
+    );
+}
+
+@utility bg-surface-gradient {
+  background-image: var(--gradient-surface);
+}
+
+@layer base {
+  * {
+    text-decoration: none;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body{
+    min-height: 100vh;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    @apply bg-app;
+    color: var(--color-text);
+  }
+
+  #root {
+    width: 100%;
+  }
+}
+
+@media (max-width: 768px) {
+  @layer base {
+    body {
+      padding: 12px;
+    }
+  }
+}

@@ -13,6 +13,6 @@ export function Bill() {
   // Early Returns
 
   // Render Logic
-  return 
+  return <h1>Bill</h1>
 
 }
